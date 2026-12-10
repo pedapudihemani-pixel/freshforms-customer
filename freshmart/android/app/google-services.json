@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "556737235453",
+    "project_id": "fresh-farms-9a077",
+    "storage_bucket": "fresh-farms-9a077.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:556737235453:android:14940c89ed7ef6e5747194",
+        "android_client_info": {
+          "package_name": "com.freshfarms.customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9rsAOLs5CNZbDnCaOtyoCaruQoG3znJ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
