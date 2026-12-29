@@ -9,23 +9,16 @@ class ApiConfig {
 
   /// Base URL including the `/api/v1` prefix.
   ///
-  /// Defaults to `http://localhost:3000/api/v1` (works on Web and on physical
-  /// Android devices via `adb reverse tcp:3000 tcp:3000`), and automatically
-  /// falls back to the PC's LAN IPs or Android emulator `10.0.2.2`.
+  /// Defaults to `https://akuveeratech.com:3080/api/v1` (Swagger docs at
+  /// `https://akuveeratech.com:3080/api/docs`).
   static String get baseUrl {
     if (_envBaseUrl.isNotEmpty) return _envBaseUrl;
-    return 'http://localhost:3000/api/v1';
+    return 'https://akuveeratech.com:3080/api/v1';
   }
 
-  /// Candidate backend URLs probed automatically on Android (USB adb reverse,
-  /// Wi-Fi LAN, Hotspot LAN, and Android Emulator).
+  /// Candidate backend URLs probed automatically on mobile.
   static const List<String> candidateBaseUrls = [
-    'http://localhost:3000/api/v1',
-    'http://192.168.1.47:3000/api/v1',
-    'http://192.168.1.35:3000/api/v1',
-    'http://192.168.218.2:3000/api/v1',
-    'http://192.168.218.37:3000/api/v1',
-    'http://10.0.2.2:3000/api/v1',
+    'https://akuveeratech.com:3080/api/v1',
   ];
 
   static const Duration connectTimeout = Duration(seconds: 8);
@@ -52,14 +45,6 @@ class ApiConfig {
     if (uri != null) {
       final origin =
           '${uri.scheme}://${uri.host}${uri.hasPort ? ':${uri.port}' : ''}';
-      if (uri.host != 'localhost' && uri.host != '127.0.0.1') {
-        if (trimmed.startsWith('http://localhost:3000') ||
-            trimmed.startsWith('http://127.0.0.1:3000')) {
-          final rel = trimmed.replaceFirst(
-              RegExp(r'^http:\/\/(localhost|127\.0\.0\.1):3000'), '');
-          return '$origin$rel';
-        }
-      }
       if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
         return trimmed;
       }
